@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeroForge Studio v7.3 (Rust) — Free 2D Superhero Movie Autopilot</title>
+  <link rel="stylesheet" href="/stage/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">HEROFORGE <span>STUDIO v7.3 RUST</span> · NATIVE ENGINE</div>
+    <div class="hw-pills" id="hwPills">
+      <span class="pill">Detecting HP Victus hardware...</span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="cyan" onclick="openModelManager()">Model Manager (4.8 GB)</button>
+      <button class="secondary" onclick="downloadAllEngines()">Download 4 AI Engines</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: 3-INPUT AUTOPILOT + HERO VAULT -->
+    <section style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
+        <h2>1. Movie Story Prompt (Zero-Touch Autopilot)</h2>
+        <div>
+          <label>Describe your superhero movie or episode</label>
+          <textarea id="storyPrompt">Choir Prime hijacks the city power grid during a thunderstorm. Aegis-9 and Vespera race across neon rooftops, argue mid-battle, unlock a damaged-armor comeback, and launch a combined finisher before a secret orbital protocol activates.</textarea>
+        </div>
+        <div class="row3">
+          <div>
+            <label>Length</label>
+            <select id="targetMinutes">
+              <option value="0.6" selected>~40s Pilot</option>
+              <option value="3">3 Min Episode</option>
+              <option value="10">10 Min Episode</option>
+              <option value="30">30 Min Movie</option>
+            </select>
+          </div>
+          <div>
+            <label>Aspect</label>
+            <select id="aspectRatio">
+              <option value="16:9" selected>16:9 YouTube</option>
+              <option value="9:16">9:16 Shorts</option>
+            </select>
+          </div>
+          <div>
+            <label>Speed Mode</label>
+            <select id="renderMode">
+              <option value="turbo" selected>Turbo (Vega AMF)</option>
+              <option value="cinema">Cinema (libx264)</option>
+            </select>
+          </div>
+        </div>
+        <label class="toggle-line">
+          <input type="checkbox" id="useKoboldAI" />
+          <span><strong>Enable Local AI Mode</strong> (Sequential KoboldCpp: LLM &rarr; SD 1.5 &rarr; TTS)</span>
+        </label>
+        <button class="big-go" id="btnGenerate" onclick="startAutopilot()">AUTO-GENERATE SUPERHERO MOVIE</button>
+      </div>
+
+      <div class="card">
+        <h2>2. Universe Bible, Auto-Rigger &amp; Prompt-to-Voice</h2>
+        <div class="hero-list" id="heroList"></div>
+        <div class="row">
+          <input id="hName" placeholder="New Hero Name (e.g. Solarix)" />
+          <input id="hAlias" placeholder="Comic Title (e.g. LIVING CONDUIT)" />
+        </div>
+        <div class="row3">
+          <select id="hRole">
+            <option value="hero">Hero</option>
+            <option value="villain">Villain</option>
+          </select>
+          <select id="hVoiceFx">
+            <option value="none">Clean Voice</option>
+            <option value="helmet_comms">Helmet Comms</option>
+            <option value="robot_ai">Robot AI</option>
+            <option value="monster_villain">Villain Reverb</option>
+            <option value="cosmic_echo">Cosmic Echo</option>
+          </select>
+          <input id="hColor" type="color" value="#f59e0b" title="Suit Accent Color" />
+        </div>
+        <input id="hVoicePrompt" placeholder="Voice Prompt: Deep confident baritone, sarcastic tactical tone..." />
+        <div class="row">
+          <button class="cyan" onclick="saveHero()">+ Save to Vault</button>
+          <button class="secondary" onclick="auditionFirstHero()">Audition Voice</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE STAGE + EDIT SHOT / RETAKE DRAWER -->
+    <section class="stage-wrap">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2 id="stageTitle">Live On-2s 2D Comic Animation Stage</h2>
+          <span id="phaseBadge" class="pill">Ready</span>
+        </div>
+        <canvas id="stageCanvas" width="1280" height="720"></canvas>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="controls">
+          <button onclick="playStage()">Play Movie</button>
+          <button class="secondary" onclick="pauseStage()">Pause</button>
+          <button class="secondary" onclick="restartStage()">Restart</button>
+          <span id="shotInfo" class="pill">Shot 0 / 0</span>
+        </div>
+        <div class="downloads" id="downloadLinks"></div>
+        <div class="log" id="consoleLog">HeroForge Studio v7.3 (Native Rust Engine) ready. Press AUTO-GENERATE or open Model Manager.</div>
+      </div>
+
+      <!-- EDIT SHOT / RETAKE DRAWER -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>3. Edit Shot &amp; Instant Retake Drawer (SQLite Cached)</h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="movieSelect" style="width:210px;" onchange="loadSelectedMovie(this.value)"></select>
+            <button id="btnReexport" class="cyan" style="display:none;" onclick="reexportEditedMovie()">Re-Export Full MP4</button>
+          </div>
+        </div>
+        <div class="row3">
+          <div>
+            <label>Select Shot</label>
+            <select id="editShotIndex" onchange="fillRetakeFormFromShot(parseInt(this.value, 10))"></select>
+          </div>
+          <div>
+            <label>Shot Recipe Card</label>
+            <select id="editRecipe"></select>
+          </div>
+          <div>
+            <label>Skin / Emotion</label>
+            <div class="row">
+              <select id="editSkin">
+                <option value="normal">Normal Suit</option>
+                <option value="battle_damaged">Battle Damaged</option>
+              </select>
+              <select id="editEmotion">
+                <option value="confident">Confident</option>
+                <option value="angry">Angry</option>
+                <option value="sarcastic">Sarcastic</option>
+                <option value="menacing">Menacing</option>
+                <option value="serious">Serious</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Dialogue Line</label>
+            <input id="editDialogue" placeholder="Edit hero dialogue..." />
+          </div>
+          <div>
+            <label>Comic Callout (KRAK! / BOOM! / HERO RULE #1)</label>
+            <input id="editCallout" placeholder="Optional comic popup text..." />
+          </div>
+        </div>
+        <div class="controls">
+          <button onclick="applyShotRetake()">Retake Only This Shot</button>
+          <span id="retakePreviewSlot"></span>
+          <span class="pill">Swapping recipes/skins hits SQLite audio cache instantly!</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODEL MANAGER MODAL -->
+  <div class="modal" id="modelModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Local AI Model Manager (Verified Hugging Face GGUFs)</h2>
+        <button class="secondary" onclick="closeModelManager()">Close</button>
+      </div>
+      <div class="pill ok" id="modalDiskInfo">Checking SSD space...</div>
+      <div class="controls">
+        <button onclick="startModelDownload('core')">Download Core Pack (~4.80 GB)</button>
+        <button class="cyan" onclick="startModelDownload('optional')">Download Optional Qwen3-TTS (~1.61 GB)</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="modelProgressFill"></div></div>
+      <div style="font-size:0.8rem; color:#93c5fd;" id="modelStatusText">Select a model or pack to download into ./models/.</div>
+      <div id="modelList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <script src="/stage/rig.js"></script>
+  <script src="/stage/panels.js"></script>
+  <script src="/stage/engine.js"></script>
+</body>
+</html>
