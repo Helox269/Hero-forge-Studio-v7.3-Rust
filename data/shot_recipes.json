@@ -1,0 +1,413 @@
+[
+  {
+    "id": "PREVIOUSLY_ON_RECAP",
+    "name": "Previously On Comic Strip",
+    "camera": "slow_push",
+    "backdrop": "city_skyline",
+    "fx": [
+      "halftone",
+      "comic_panels"
+    ],
+    "action": "stance",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.45
+  },
+  {
+    "id": "HERO_FREEZE_INTRO",
+    "name": "Ultimate Freeze-Frame Hero Intro Card",
+    "camera": "whip_zoom_freeze",
+    "backdrop": "rooftop_night",
+    "fx": [
+      "speed_lines",
+      "halftone",
+      "freeze_card"
+    ],
+    "action": "hero_pose",
+    "hit_stop": 4,
+    "smear": false,
+    "intro_card": true,
+    "chibi": false,
+    "energy": 0.9
+  },
+  {
+    "id": "VILLAIN_FREEZE_INTRO",
+    "name": "Menacing Villain Freeze-Frame Intro",
+    "camera": "dutch_zoom_freeze",
+    "backdrop": "storm_rooftop",
+    "fx": [
+      "red_speed_lines",
+      "halftone",
+      "freeze_card"
+    ],
+    "action": "villain_loom",
+    "hit_stop": 4,
+    "smear": false,
+    "intro_card": true,
+    "chibi": false,
+    "energy": 0.92
+  },
+  {
+    "id": "ROOFTOP_PARALLAX_TALK",
+    "name": "Night Rooftop Parallax Dialogue",
+    "camera": "parallax_pan_right",
+    "backdrop": "rooftop_night",
+    "fx": [
+      "rim_light",
+      "halftone"
+    ],
+    "action": "talk",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.35
+  },
+  {
+    "id": "CITY_STREET_STANDOFF",
+    "name": "Neon Street Hero vs Villain Standoff",
+    "camera": "wide_tension_creep",
+    "backdrop": "neon_street",
+    "fx": [
+      "rim_light",
+      "dust_motes"
+    ],
+    "action": "standoff",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.65
+  },
+  {
+    "id": "WHIP_PAN_PUNCH",
+    "name": "Whip-Pan Power Punch + KRAK!",
+    "camera": "whip_pan_shake",
+    "backdrop": "neon_street",
+    "fx": [
+      "speed_lines",
+      "impact_flash",
+      "sfx_krak"
+    ],
+    "action": "punch",
+    "hit_stop": 3,
+    "smear": true,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.98
+  },
+  {
+    "id": "SMASH_IMPACT_FLASH",
+    "name": "B&W Impact Flash Ground Smash",
+    "camera": "heavy_shake_drop",
+    "backdrop": "rooftop_night",
+    "fx": [
+      "impact_flash",
+      "shockwave",
+      "sfx_boom"
+    ],
+    "action": "smash",
+    "hit_stop": 4,
+    "smear": true,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 1.0
+  },
+  {
+    "id": "CHIBI_4TH_WALL_CUTAWAY",
+    "name": "4th-Wall Chibi Notebook Cutaway",
+    "camera": "snap_pop",
+    "backdrop": "notebook_paper",
+    "fx": [
+      "chibi_doodle",
+      "comic_callout"
+    ],
+    "action": "chibi_explain",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": true,
+    "energy": 0.72
+  },
+  {
+    "id": "CITY_SWING_CHASE",
+    "name": "High-Speed Skyline Aerial Chase",
+    "camera": "fast_parallax_left",
+    "backdrop": "city_skyline",
+    "fx": [
+      "speed_lines",
+      "wind_streaks"
+    ],
+    "action": "dash",
+    "hit_stop": 0,
+    "smear": true,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.88
+  },
+  {
+    "id": "HERO_LANDING_LOW_ANGLE",
+    "name": "Three-Point Superhero Landing",
+    "camera": "low_angle_shake",
+    "backdrop": "rooftop_night",
+    "fx": [
+      "shockwave",
+      "dust_motes",
+      "sfx_thoom"
+    ],
+    "action": "land",
+    "hit_stop": 2,
+    "smear": true,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.85
+  },
+  {
+    "id": "DRAMATIC_EYE_CLOSEUP",
+    "name": "Comic Eye-Slit Tension Close-Up",
+    "camera": "tight_push_in",
+    "backdrop": "storm_rooftop",
+    "fx": [
+      "halftone",
+      "speed_lines"
+    ],
+    "action": "closeup_glare",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.7
+  },
+  {
+    "id": "POWER_CHARGE_AURA",
+    "name": "Superpower Energy Surge",
+    "camera": "shake_zoom_out",
+    "backdrop": "energy_core",
+    "fx": [
+      "aura_glow",
+      "speed_lines",
+      "sfx_zzzt"
+    ],
+    "action": "power_charge",
+    "hit_stop": 2,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.91
+  },
+  {
+    "id": "ENERGY_BEAM_CLASH",
+    "name": "Plasma Beam vs Shield Clash",
+    "camera": "rapid_micro_shake",
+    "backdrop": "storm_rooftop",
+    "fx": [
+      "beam_clash",
+      "impact_flash",
+      "sfx_ksshh"
+    ],
+    "action": "beam_blast",
+    "hit_stop": 3,
+    "smear": true,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.97
+  },
+  {
+    "id": "SPLIT_SCREEN_CLASH",
+    "name": "Diagonal Comic Split-Screen Rivalry",
+    "camera": "split_slide",
+    "backdrop": "neon_street",
+    "fx": [
+      "split_panel",
+      "speed_lines"
+    ],
+    "action": "standoff",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.82
+  },
+  {
+    "id": "DODGE_ACROBAT_ARC",
+    "name": "Acrobatic Backflip Dodge Arc",
+    "camera": "arc_follow",
+    "backdrop": "rooftop_night",
+    "fx": [
+      "speed_lines",
+      "sfx_whoosh"
+    ],
+    "action": "dodge",
+    "hit_stop": 0,
+    "smear": true,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.84
+  },
+  {
+    "id": "UPPERCUT_LAUNCH",
+    "name": "Skyward Uppercut Launch",
+    "camera": "tilt_up_whip",
+    "backdrop": "city_skyline",
+    "fx": [
+      "impact_flash",
+      "speed_lines",
+      "sfx_pow"
+    ],
+    "action": "uppercut",
+    "hit_stop": 3,
+    "smear": true,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.96
+  },
+  {
+    "id": "ARMOR_DAMAGE_REVEAL",
+    "name": "Battle-Damaged Suit Spark Reveal",
+    "camera": "slow_dutch_zoom",
+    "backdrop": "storm_rooftop",
+    "fx": [
+      "sparks",
+      "halftone"
+    ],
+    "action": "damaged_stance",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.68
+  },
+  {
+    "id": "SECRET_LAIR_BRIEFING",
+    "name": "Command Center Hologram Briefing",
+    "camera": "steady_pan",
+    "backdrop": "hq_lab",
+    "fx": [
+      "hologram_grid",
+      "rim_light"
+    ],
+    "action": "talk",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.4
+  },
+  {
+    "id": "COMIC_BANTER_TWO_SHOT",
+    "name": "Two-Hero Snappy Comic Banter",
+    "camera": "gentle_bob",
+    "backdrop": "hq_lab",
+    "fx": [
+      "halftone"
+    ],
+    "action": "talk",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.45
+  },
+  {
+    "id": "ALARM_RED_ALERT",
+    "name": "Siren Red-Alert Emergency Cut",
+    "camera": "dutch_pulse",
+    "backdrop": "hq_lab",
+    "fx": [
+      "red_alert_strobe",
+      "sfx_alarm"
+    ],
+    "action": "alert_stance",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.78
+  },
+  {
+    "id": "TEAM_ASSEMBLE_WIDE",
+    "name": "Avengers-Style Hero Assemble Lineup",
+    "camera": "epic_pull_back",
+    "backdrop": "city_skyline",
+    "fx": [
+      "rim_light",
+      "lens_flare",
+      "speed_lines"
+    ],
+    "action": "hero_pose",
+    "hit_stop": 2,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.93
+  },
+  {
+    "id": "FINAL_FINISHER_COMBO",
+    "name": "Climactic Team Finisher Strike",
+    "camera": "whip_orbit_shake",
+    "backdrop": "energy_core",
+    "fx": [
+      "impact_flash",
+      "shockwave",
+      "speed_lines",
+      "sfx_kaboom"
+    ],
+    "action": "smash",
+    "hit_stop": 5,
+    "smear": true,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 1.0
+  },
+  {
+    "id": "VICTORY_SUNRISE_POSE",
+    "name": "Dawn Rooftop Victory Monologue",
+    "camera": "slow_epic_rise",
+    "backdrop": "dawn_skyline",
+    "fx": [
+      "warm_rim_light",
+      "halftone"
+    ],
+    "action": "hero_pose",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.55
+  },
+  {
+    "id": "SHADOW_VILLAIN_OBSERVE",
+    "name": "Shadowed Mastermind Watching Monitors",
+    "camera": "creepy_push",
+    "backdrop": "dark_vault",
+    "fx": [
+      "hologram_grid",
+      "halftone"
+    ],
+    "action": "villain_loom",
+    "hit_stop": 0,
+    "smear": false,
+    "intro_card": false,
+    "chibi": false,
+    "energy": 0.6
+  },
+  {
+    "id": "POST_CREDIT_TEASER",
+    "name": "MCU-Style Post-Credits Universe Teaser",
+    "camera": "slow_reveal_zoom",
+    "backdrop": "dark_vault",
+    "fx": [
+      "red_speed_lines",
+      "halftone",
+      "to_be_continued"
+    ],
+    "action": "villain_loom",
+    "hit_stop": 2,
+    "smear": false,
+    "intro_card": true,
+    "chibi": false,
+    "energy": 0.85
+  }
+]
