@@ -1,0 +1,31 @@
+name: Build HeroForge Studio Rust (Windows)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust Unit Tests
+        run: cargo test --verbose
+      - name: Build Optimized Release EXE
+        run: cargo build --release
+      - name: Package Portable Studio ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist\HeroForge-Studio-v7.3-Rust | Out-Null
+          Copy-Item target\release\heroforge-studio.exe dist\HeroForge-Studio-v7.3-Rust\
+          Copy-Item HeroForge-Rust.bat dist\HeroForge-Studio-v7.3-Rust\
+          Copy-Item README.md dist\HeroForge-Studio-v7.3-Rust\
+          Copy-Item -Recurse stage dist\HeroForge-Studio-v7.3-Rust\
+          Copy-Item -Recurse data dist\HeroForge-Studio-v7.3-Rust\
+          Compress-Archive -Path dist\HeroForge-Studio-v7.3-Rust\* -DestinationPath HeroForge-Studio-v7.3-Rust-Win64.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HeroForge-Studio-v7.3-Rust-Win64
+          path: HeroForge-Studio-v7.3-Rust-Win64.zip
